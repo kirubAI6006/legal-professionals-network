@@ -1317,3 +1317,127 @@ The system understands the request, searches the professional network, finds rel
 That experience is the core product.
 
 Everything else should support that experience.
+
+---
+
+<!-- STANDARDIZED_README_V1 -->
+
+## Standardized Architecture & Project Overview
+
+### Tech Stack by Category
+| Category | Technologies & Libraries | Purpose |
+|---|---|---|
+| **Frontend Core** | react, vite, typescript | Interactive client application |
+| **UI, Styling & Charts** | tailwindcss, lucide-react, recharts | Responsive views, icons, and visualizations |
+| **State, Routing & Validation** | @tanstack/react-query, zustand, react-router-dom | Client state, routing, and schema validation |
+| **Backend API** | fastapi, uvicorn, pydantic, httpx | REST/async API services and validation |
+| **Database & Cache** | sqlalchemy, alembic, aiosqlite, asyncpg, pgvector, redis | Persistence, migrations, and caching |
+| **AI & Agents** | litellm | LLM orchestration and multi-agent workflows |
+| **Testing & Quality** | pytest | Automated tests and static checks |
+| **DevOps & CI/CD** | deploy.yml | Automated build, test, and deployment |
+
+### UI Skeleton & Layout Architecture
+### Desktop & Workspace Skeleton
+```text
++--------------------+-------------------------------------------------------------+
+| SIDEBAR NAV        | HEADER: [ Search ] [ Filter ] [ Status ] [ Theme ]          |
+|                    +-------------------------------------------------------------+
+|  • AIAssist         |
+|  • Activity         |
+|  • Community        |
+|  • Directory        |
+|  • Home             |
+|  • Messages         |
+|                    |  MAIN WORKSPACE (legal-professionals-agent)                               |
+|                    |  • Summary KPIs & Domain Controls                           |
+|                    |  • Interactive Cards / Tables / Visuals                     |
+|                    |  • Backend / Data: Core Data & Workflows                  |
++--------------------+-------------------------------------------------------------+
+```
+
+### Project, File & Folder Structure
+```text
+legal-professionals-agent/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── backend/
+│   ├── alembic/
+│   │   └── env.py
+│   ├── app/
+│   │   ├── agents/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── data/
+│   │   ├── llm/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── scripts/
+│   │   ├── services/
+│   │   └── main.py
+│   ├── .env
+│   ├── alembic.ini
+│   ├── Dockerfile
+│   ├── legalnet.db
+│   └── requirements.txt
+├── demo/
+│   ├── assets/
+│   │   ├── index-BZ4VOFEr.css
+│   │   └── index-D7RMqh46.js
+│   ├── 404.html
+│   └── index.html
+├── docs/
+│   ├── screenshots/
+│   │   ├── 01_ai_home.png
+│   │   ├── 02_ai_search_interpretation.png
+│   │   ├── 03_directory_records.png
+│   │   ├── 04_professional_network.png
+│   │   ├── 05_services_hub.png
+│   │   ├── 06_messaging_1on1.png
+│   │   ├── 07_ai_activity_transparency.png
+│   │   ├── 08_profile_settings.png
+│   │   ├── 09_community_discussions.png
+│   │   └── 10_ai_assist_profile_setup.png
+│   ├── 01_SYSTEM_ARCHITECTURE.md
+│   ├── 02_DATA_MODEL_AND_DATABASE.md
+│   ├── 03_AI_AGENT_ARCHITECTURE.md
+│   ├── 04_API_CONTRACTS.md
+│   ├── 05_FRONTEND_SPECIFICATION.md
+│   ├── 06_IMPLEMENTATION_ROADMAP.md
+│   ├── 07_DEVELOPER_SETUP_GUIDE.md
+│   ├── legal-network-ui-design.md
+│   ├── SCREENSHOTS.md
+│   ├── tn_advocates.csv
+│   ├── tn_advocates.json
+│   └── tn_advocates.xlsx
+├── frontend/
+│   ├── public/
+│   │   └── manifest.json
+│   ├── src/
+│   │   ├── components/
+│   │   ├── data/
+│   │   ├── layouts/
+│   │   ├── lib/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── styles/
+│   │   ├── types/
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── postcss.config.js
+│   ├── tailwind.config.js
+│   ├── tsconfig.json
+│   ├── tsconfig.tsbuildinfo
+│   └── vite.config.ts
+├── .gitignore
+├── docker-compose.yml
+├── PROJECT_BLUEPRINT.md
+└── README.md
+```
+
+### Source & Repository Reference
+- **Repository:** https://github.com/kiru6006/legal-professionals-network
